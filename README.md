@@ -109,4 +109,11 @@ npx expo start --tunnel ngrok
 2. **Frontend (Expo / EAS):**
    - Set `EXPO_PUBLIC_API_URL=https://<your-backend-domain>/api/tasks`
    - Web build: `npx expo export --platform web`
-   - Android build: `eas build --platform android`
+   - Android build: `eas build --platform android --profile preview`
+
+---
+
+## Live Links
+
+- **Backend API:** https://todo-android.onrender.com
+- **Android Build (EAS):** https://expo.dev/accounts/lalitmodi7878/projects/TodoApp/builds/f5299243-1fa6-4f09-b0dc-53a640151b47
