@@ -1,14 +1,8 @@
-import { Platform } from "react-native";
-
 // [STEP 1] Backend API URL:
-// - Production: set EXPO_PUBLIC_API_URL in .env / hosting dashboard (e.g. https://your-app.onrender.com/api/tasks)
-// - Local dev: Web uses localhost, Expo Go on phone uses your PC's Wi-Fi IPv4 address
-const LOCAL_URL =
-  Platform.OS === "web"
-    ? "http://localhost:5000/api/tasks"
-    : "http://10.221.207.167:5000/api/tasks";
-
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || LOCAL_URL;
+// Uses EXPO_PUBLIC_API_URL if set, otherwise defaults to the live Render backend
+const BASE_URL =
+  process.env.EXPO_PUBLIC_API_URL ||
+  "https://todo-android.onrender.com/api/tasks";
 
 // Helper to handle JSON responses and throw readable errors
 const handleResponse = async (res) => {
