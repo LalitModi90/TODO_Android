@@ -34,7 +34,6 @@ export default function AddTask() {
     setVisible(false);
   };
 
-  // [STEP 5] Send new task to backend API via Redux async thunk
   const handleAddTask = async () => {
     const trimmedTitle = titleTextRef.current.trim();
     const trimmedDesc = descTextRef.current.trim();

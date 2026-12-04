@@ -6,7 +6,6 @@ import {
   deleteTaskApi,
 } from "../../services/taskApi";
 
-// [STEP 2] Async Thunks: connect Redux actions to the Node.js backend API
 export const fetchTasks = createAsyncThunk("tasks/fetchTasks", async () => {
   return await getTasksApi();
 });
@@ -21,7 +20,7 @@ export const toggleTask = createAsyncThunk("tasks/toggleTask", async (id) => {
 
 export const deleteTask = createAsyncThunk("tasks/deleteTask", async (id) => {
   await deleteTaskApi(id);
-  return id; // Return deleted task id so we can remove it from Redux state
+  return id;
 });
 
 const initialState = {
@@ -34,11 +33,8 @@ const tasksSlice = createSlice({
   name: "task",
   initialState,
   reducers: {},
-
-  // [STEP 3] Handle API results (pending / fulfilled / rejected)
   extraReducers: (builder) => {
     builder
-      // Fetch all tasks
       .addCase(fetchTasks.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -51,21 +47,15 @@ const tasksSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       })
-
-      // Add new task (add to top of list)
       .addCase(addTask.fulfilled, (state, action) => {
         state.tasks.unshift(action.payload);
       })
-
-      // Toggle task completed status
       .addCase(toggleTask.fulfilled, (state, action) => {
         const index = state.tasks.findIndex((t) => t.id === action.payload.id);
         if (index !== -1) {
           state.tasks[index] = action.payload;
         }
       })
-
-      // Delete task
       .addCase(deleteTask.fulfilled, (state, action) => {
         state.tasks = state.tasks.filter((t) => t.id !== action.payload);
       });

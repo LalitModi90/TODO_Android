@@ -10,7 +10,6 @@ export default function HomeScreen() {
   const { tasks, loading, error } = useSelector((state) => state.tasks);
   const dispatch = useDispatch();
 
-  // [STEP 4] Load all tasks from the backend when HomeScreen opens
   useEffect(() => {
     dispatch(fetchTasks());
   }, [dispatch]);
